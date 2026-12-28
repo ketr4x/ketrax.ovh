@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title={`${post.data.title} — ${SITE.domain}`} description={post.data.description}>
+  <div class="mx-auto max-w-[700px] px-5 py-10 sm:px-8 sm:py-16">
+    <header
+      class="flex items-center justify-between border-b pb-4"
+      style="border-color: var(--border);"
+    >
+      <div class="font-mono-meta flex items-center gap-3 text-[13px]">
+        <a href="/" class="subtle-link">← {SITE.domain}</a>
+        <span style="color: var(--border-strong);">/</span>
+        <a href="/blog" class="subtle-link">blog</a>
+      </div>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle color theme"
+        aria-pressed="false"
+        class="font-mono-meta inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-[11px] cursor-pointer"
+        style="border-color: var(--border); color: var(--ink-secondary);"
+      >
+        <span data-theme-label>Dark</span>
+      </button>
+    </header>
+
+    <article id="main" class="mt-10">
+      <header class="border-b pb-6" style="border-color: var(--border);">
+        <time
+          datetime={post.data.date.toISOString()}
+          class="font-mono-meta text-[12px]"
+          style="color: var(--ink-muted);"
+        >
+          {formatDate(post.data.date)}
+        </time>
+        <h1
+          class="font-serif-editorial mt-2 text-[2.2rem] leading-[1.15] font-medium tracking-[-0.025em]"
+          style="color: var(--ink);"
+        >
+          {post.data.title}
+        </h1>
+        <p class="mt-3 text-[15.5px] leading-[1.6]" style="color: var(--ink-secondary);">
+          {post.data.description}
+        </p>
+        {post.data.tags.length > 0 && (
+          <div class="font-mono-meta mt-4 flex flex-wrap gap-2 text-[11.5px]" style="color: var(--ink-muted);">
+            {post.data.tags.map((tag) => (
+              <span
+                class="rounded border px-2 py-0.5"
+                style="border-color: var(--border); background-color: var(--surface);"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <div class="prose-editorial mt-8">
+        <Content />
+      </div>
+    </article>
+
+    <footer
+      class="mt-14 flex items-center justify-between border-t pt-6 font-mono-meta text-[12px]"
+      style="border-color: var(--border); color: var(--ink-muted);"
+    >
+      <a href="/blog" class="subtle-link">← All posts</a>
+      <span>{SITE.copyright}</span>
+    </footer>
+  </div>
+</BaseLayout>
