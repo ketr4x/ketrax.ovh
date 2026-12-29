@@ -329,7 +329,7 @@ const formatDate = (date: Date) =>
                 class="font-mono-meta text-[12px]"
                 style="color: var(--ink-muted);"
               >
-                0{PROJECTS.length}
+                {String(PROJECTS.length).padStart(2, '0')}
               </span>
             </div>
 
@@ -396,14 +396,22 @@ const formatDate = (date: Date) =>
                             <span>{project.liveLabel || 'Live'} ↗</span>
                           </a>
                         )}
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="subtle-link inline-flex items-center gap-0.5"
-                        >
-                          <span>GitHub ↗</span>
-                        </a>
+                        {project.repoUrl ? (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="subtle-link inline-flex items-center gap-0.5"
+                          >
+                            <span>GitHub ↗</span>
+                          </a>
+                        ) : (
+                          project.repoLabel && (
+                            <span style="color: var(--ink-muted);">
+                              {project.repoLabel}
+                            </span>
+                          )
+                        )}
                       </div>
                     </div>
 

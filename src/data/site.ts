@@ -8,7 +8,8 @@ export interface Project {
   categories: ProjectCategory[];
   liveUrl?: string;
   liveLabel?: string;
-  repoUrl: string;
+  repoUrl?: string;
+  repoLabel?: string;
 }
 
 export interface SocialLink {
@@ -29,7 +30,7 @@ export const SITE = {
   secondaryEmail: 'ketraxpl@gmail.com',
   githubProfile: 'https://github.com/ketr4x',
   githubReposUrl: 'https://github.com/ketr4x?tab=repositories',
-  repoCount: 27,
+  repoCount: 28,
   copyright: '© 2026 Bartosz Kosno',
 } as const;
 
@@ -92,6 +93,15 @@ export const PROJECTS: Project[] = [
   },
   {
     index: '05',
+    name: 'Zielony Portfel',
+    description:
+      'Offline Android wallet for managing Żabka gift cards, vouchers, and promo codes in local SQLite, with a CODE128 checkout barcode mode and a multi-card payment calculator.',
+    stack: 'Dart · Flutter · Kotlin',
+    categories: ['web', 'tools'],
+    repoLabel: 'Private',
+  },
+  {
+    index: '06',
     name: 'Motion',
     description:
       'Underwater co-op game built in Godot, playable directly in the browser.',
@@ -102,7 +112,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/Motion',
   },
   {
-    index: '06',
+    index: '07',
     name: 'PingPal',
     description:
       'Mobile app to ping and find friends, paired with lightweight real-time chat and accounts.',
@@ -111,13 +121,42 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/PingPal',
   },
   {
-    index: '07',
+    index: '08',
     name: 'DashboardX',
     description:
       'Companion mobile app built to inspect telemetry and manage Xiaomi and Ninebot scooters.',
     stack: 'Dart · Flutter',
     categories: ['tools'],
     repoUrl: 'https://github.com/ketr4x/DashboardX',
+  },
+  {
+    index: '09',
+    name: 'AlienPizza',
+    description:
+      'Cross-platform AI pizza compatibility checker built for Hack Club Moonshot, pairing a Flutter UI with a FastAPI backend to rate random topping combos and generate backstories.',
+    stack: 'Flutter · Python · FastAPI',
+    categories: ['web'],
+    repoUrl: 'https://github.com/ketr4x/AlienPizza',
+  },
+  {
+    index: '10',
+    name: 'moonshot-utils',
+    description:
+      'Hack Club Moonshot shop and leaderboard tracker that posts price changes and new product alerts to Slack, backed by Flask, SQLAlchemy, and a React dashboard.',
+    stack: 'Python · Flask · React',
+    categories: ['tools'],
+    repoUrl: 'https://github.com/ketr4x/moonshot-utils',
+  },
+  {
+    index: '11',
+    name: 'HC-Slack-Migration',
+    description:
+      'Python CLI published on PyPI to estimate the remaining downtime during the Hack Club Slack workspace migration.',
+    stack: 'Python · CLI',
+    categories: ['tools'],
+    liveUrl: 'https://pypi.org/project/hc-slack-migration/',
+    liveLabel: 'PyPI',
+    repoUrl: 'https://github.com/ketr4x/HC-Slack-Migration',
   },
 ];
 
