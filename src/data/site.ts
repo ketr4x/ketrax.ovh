@@ -30,7 +30,7 @@ export const SITE = {
   secondaryEmail: 'ketraxpl@gmail.com',
   githubProfile: 'https://github.com/ketr4x',
   githubReposUrl: 'https://github.com/ketr4x?tab=repositories',
-  repoCount: 28,
+  repoCount: 30,
   copyright: '© 2026 Bartosz Kosno',
 } as const;
 
@@ -62,6 +62,17 @@ export const PROJECTS: Project[] = [
   },
   {
     index: '02',
+    name: 'braess-paradox',
+    description:
+      'Interactive explainer on Braess’s Paradox showing how a zero-minute shortcut can lengthen everyone’s commute, with a live Nash vs. social-optimum flow solver, Canvas 2D traffic simulation, and spring-string physics toy.',
+    stack: 'TypeScript',
+    categories: ['web'],
+    liveUrl: 'https://braess.ketrax.ovh',
+    liveLabel: 'braess.ketrax.ovh',
+    repoUrl: 'https://github.com/ketr4x/braess-paradox',
+  },
+  {
+    index: '03',
     name: 'Rezonans',
     description:
       'Fast-paced parkour racing platformer built around echolocation and bouncing sound waves, playable solo, in local split-screen, or online.',
@@ -72,7 +83,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/Rezonans',
   },
   {
-    index: '03',
+    index: '04',
     name: 'Wordle-CLI & Web',
     description:
       'Multi-platform Wordle across Android, Windows, Web, and a Python terminal client, backed by a Flask & SQLite API with Daily, Solo, ELO Ranked, and AI modes.',
@@ -83,7 +94,25 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/wordle-cli',
   },
   {
-    index: '04',
+    index: '05',
+    name: 'PayBack',
+    description:
+      'Offline-first Flutter app for fronting group purchases and tracking who has paid you back, with flexible split modes, cent-accurate SQLite accounting, FIFO settlements, and chat reminders.',
+    stack: 'Dart · Flutter · SQLite',
+    categories: ['web', 'tools'],
+    repoUrl: 'https://github.com/ketr4x/PayBack',
+  },
+  {
+    index: '06',
+    name: 'Zielony Portfel',
+    description:
+      'Offline Android wallet for managing Żabka gift cards, vouchers, and promo codes in local SQLite, with a CODE128 checkout barcode mode and a multi-card payment calculator.',
+    stack: 'Dart · Flutter · Kotlin',
+    categories: ['web', 'tools'],
+    repoUrl: 'https://github.com/ketr4x/ZielonyPortfel',
+  },
+  {
+    index: '07',
     name: 'taskbar-autohide-guard',
     description:
       'Event-driven Windows utility that automatically restores taskbar auto-hide after sleep, screen-off, and multi-monitor wakeups without restarting Explorer.',
@@ -92,16 +121,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/taskbar-autohide-guard',
   },
   {
-    index: '05',
-    name: 'Zielony Portfel',
-    description:
-      'Offline Android wallet for managing Żabka gift cards, vouchers, and promo codes in local SQLite, with a CODE128 checkout barcode mode and a multi-card payment calculator.',
-    stack: 'Dart · Flutter · Kotlin',
-    categories: ['web', 'tools'],
-    repoLabel: 'Private',
-  },
-  {
-    index: '06',
+    index: '08',
     name: 'Motion',
     description:
       'Underwater co-op game built in Godot, playable directly in the browser.',
@@ -112,7 +132,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/Motion',
   },
   {
-    index: '07',
+    index: '09',
     name: 'PingPal',
     description:
       'Mobile app to ping and find friends, paired with lightweight real-time chat and accounts.',
@@ -121,16 +141,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/PingPal',
   },
   {
-    index: '08',
-    name: 'DashboardX',
-    description:
-      'Companion mobile app built to inspect telemetry and manage Xiaomi and Ninebot scooters.',
-    stack: 'Dart · Flutter',
-    categories: ['tools'],
-    repoUrl: 'https://github.com/ketr4x/DashboardX',
-  },
-  {
-    index: '09',
+    index: '10',
     name: 'AlienPizza',
     description:
       'Cross-platform AI pizza compatibility checker built for Hack Club Moonshot, pairing a Flutter UI with a FastAPI backend to rate random topping combos and generate backstories.',
@@ -139,7 +150,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/AlienPizza',
   },
   {
-    index: '10',
+    index: '11',
     name: 'moonshot-utils',
     description:
       'Hack Club Moonshot shop and leaderboard tracker that posts price changes and new product alerts to Slack, backed by Flask, SQLAlchemy, and a React dashboard.',
@@ -148,7 +159,7 @@ export const PROJECTS: Project[] = [
     repoUrl: 'https://github.com/ketr4x/moonshot-utils',
   },
   {
-    index: '11',
+    index: '12',
     name: 'HC-Slack-Migration',
     description:
       'Python CLI published on PyPI to estimate the remaining downtime during the Hack Club Slack workspace migration.',
@@ -161,7 +172,7 @@ export const PROJECTS: Project[] = [
 ];
 
 export const NOW_ITEMS: string[] = [
-  'Building interactive web explainers like jpeg.ketrax.ovh to make low-level formats tactile in the browser.',
+  'Building interactive web explainers like jpeg.ketrax.ovh and braess.ketrax.ovh to make low-level formats and systems tactile in the browser.',
   'Polishing Rezonans and keeping small self-hosted services running under ketrax.ovh.',
   'Tinkering with Windows/Linux utilities, custom macropads, and weekend hardware builds.',
 ];
