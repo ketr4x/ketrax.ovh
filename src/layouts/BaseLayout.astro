@@ -145,23 +145,23 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.domain ? `https://${SITE.d
         }
       };
 
-      document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      document.querySelectorAll<HTMLButtonElement>('[data-copy-email], [data-copy-text]').forEach((btn) => {
         let resetTimer: number | undefined;
         const labelEl = btn.querySelector<HTMLElement>('[data-copy-label]');
         const defaultLabel = labelEl ? labelEl.textContent || 'Copy' : btn.textContent || 'Copy';
 
         btn.addEventListener('click', async () => {
-          const email = btn.getAttribute('data-copy-email');
-          if (!email) return;
-          const ok = await copyToClipboard(email);
-          const feedback = ok ? 'Copied' : email;
+          const value = btn.getAttribute('data-copy-email') || btn.getAttribute('data-copy-text');
+          if (!value) return;
+          const ok = await copyToClipboard(value);
+          const feedback = ok ? 'Copied' : value;
           if (labelEl) {
             labelEl.textContent = feedback;
           } else {
             btn.textContent = feedback;
           }
           btn.setAttribute('data-copied', ok ? 'true' : 'false');
-          announce(ok ? `Copied ${email}` : `Email address is ${email}`);
+          announce(ok ? `Copied ${value}` : `Value is ${value}`);
 
           window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(() => {
