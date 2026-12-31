@@ -69,7 +69,7 @@
 }
 
 .font-serif-editorial {
-  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-family: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
   font-optical-sizing: auto;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .prose-editorial h2 {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: "Newsreader Variable", "Newsreader", Georgia, serif;
   font-size: 1.55rem;
   font-weight: 500;
   letter-spacing: -0.02em;

@@ -21,8 +21,10 @@ export interface SocialLink {
 
 export const SITE = {
   domain: 'ketrax.ovh',
+  url: 'https://ketrax.ovh',
   name: 'Bartosz Kosno',
   handle: 'ketr4x',
+  twitterHandle: '@ketr4x',
   location: 'Poland',
   title: 'Bartosz Kosno — ketrax.ovh',
   description:
@@ -32,6 +34,7 @@ export const SITE = {
   githubProfile: 'https://github.com/ketr4x',
   githubReposUrl: 'https://github.com/ketr4x?tab=repositories',
   repoCount: 32,
+  nowUpdated: 'Dec 2026',
   copyright: '© 2026 Bartosz Kosno',
 } as const;
 
@@ -195,8 +198,8 @@ export const PROJECTS: Project[] = [
 ];
 
 export const NOW_ITEMS: string[] = [
-  'Building interactive web explainers like jpeg.ketrax.ovh and braess.ketrax.ovh to make low-level formats and systems tactile in the browser.',
-  'Polishing Rezonans and keeping small self-hosted services running under ketrax.ovh.',
+  'Building interactive web explainers like [jpeg.ketrax.ovh](https://jpeg.ketrax.ovh) and [braess.ketrax.ovh](https://braess.ketrax.ovh) to make low-level formats and systems tactile in the browser.',
+  'Polishing [Rezonans](https://rezonans.ketrax.ovh) and keeping small self-hosted services running under ketrax.ovh.',
   'Tinkering with Windows/Linux utilities, custom macropads, and weekend hardware builds.',
 ];
 

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
 import { SITE } from '../../data/site';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
@@ -12,8 +13,9 @@ const formatDate = (date: Date) =>
 ---
 
 <BaseLayout
-  title={`Blog — ${SITE.name} (${SITE.domain})`}
-  description={`Writing and technical posts by ${SITE.name}.`}
+  title={`Writing — ${SITE.name} (${SITE.domain})`}
+  description={`Technical notes and project writeups by ${SITE.name} (${SITE.handle}).`}
+  noindex={posts.length === 0}
 >
   <div class="mx-auto max-w-[700px] px-5 py-10 sm:px-8 sm:py-16">
     <header
@@ -27,30 +29,34 @@ const formatDate = (date: Date) =>
         <span>← {SITE.domain}</span>
       </a>
 
-      <button
-        type="button"
-        data-theme-toggle
-        aria-label="Toggle color theme"
-        aria-pressed="false"
-        class="font-mono-meta inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-[11px] cursor-pointer"
-        style="border-color: var(--border); color: var(--ink-secondary);"
-      >
-        <span data-theme-label>Dark</span>
-      </button>
+      <ThemeToggle />
     </header>
 
     <main id="main" class="mt-10">
-      <h1
-        class="font-serif-editorial text-[2.1rem] font-medium tracking-[-0.025em]"
-        style="color: var(--ink);"
-      >
-        Writing
-      </h1>
+      <div class="flex items-baseline justify-between gap-4">
+        <h1
+          class="font-serif-editorial text-[2.1rem] font-medium tracking-[-0.025em]"
+          style="color: var(--ink);"
+        >
+          Writing
+        </h1>
+        {posts.length > 0 && (
+          <a
+            href="/rss.xml"
+            class="font-mono-meta subtle-link text-[12px] hover:underline underline-offset-4"
+          >
+            RSS ↗
+          </a>
+        )}
+      </div>
 
       {posts.length === 0 ? (
-        <p class="mt-4 text-[15px]" style="color: var(--ink-secondary);">
-          No published posts yet. Add a Markdown file to{' '}
-          <code class="font-mono-meta text-[13px]">src/content/blog/</code> to publish here.
+        <p class="mt-4 text-[15px] leading-[1.65]" style="color: var(--ink-secondary);">
+          Nothing published here yet — check back soon, or explore{' '}
+          <a href="/" class="accent-link underline decoration-dotted underline-offset-3">
+            selected projects
+          </a>{' '}
+          in the meantime.
         </p>
       ) : (
         <ul class="mt-6 divide-y" style="border-color: var(--border);">

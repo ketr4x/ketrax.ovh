@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import {
   ABOUT_TEXT,
   FILTERS,
@@ -16,9 +17,81 @@ const publishedPosts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.da
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+type TextToken = { type: 'text'; value: string } | { type: 'link'; label: string; href: string };
+
+const parseInlineLinks = (text: string): TextToken[] => {
+  const tokens: TextToken[] = [];
+  const regex = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      tokens.push({ type: 'text', value: text.slice(lastIndex, match.index) });
+    }
+    tokens.push({ type: 'link', label: match[1], href: match[2] });
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    tokens.push({ type: 'text', value: text.slice(lastIndex) });
+  }
+
+  return tokens;
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: SITE.domain,
+      description: SITE.description,
+      inLanguage: 'en',
+      author: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#person`,
+      name: SITE.name,
+      alternateName: SITE.handle,
+      url: `${SITE.url}/`,
+      email: `mailto:${SITE.primaryEmail}`,
+      description: SITE.description,
+      jobTitle: 'Student Developer',
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'PL',
+      },
+      knowsAbout: STACK,
+      sameAs: SOCIALS.flatMap((s) => (s.href ? [s.href] : [])),
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE.url}/#projects`,
+      name: 'Selected Projects',
+      itemListElement: PROJECTS.map((project, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'SoftwareSourceCode',
+          name: project.name,
+          description: project.description,
+          url: project.liveUrl ?? project.repoUrl,
+          ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+          programmingLanguage: project.stack.split(' · '),
+          author: { '@id': `${SITE.url}/#person` },
+        },
+      })),
+    },
+  ],
+};
 ---
 
-<BaseLayout title={SITE.title} description={SITE.description}>
+<BaseLayout title={SITE.title} description={SITE.description} jsonLd={jsonLd}>
   <div class="mx-auto max-w-[1080px] px-5 sm:px-8">
     <!-- Mobile Compact Top Bar (< 860px): Single row, never wraps -->
     <header
@@ -49,42 +122,7 @@ const formatDate = (date: Date) =>
           <span data-copy-label>Copy mail</span>
         </button>
 
-        <button
-          type="button"
-          data-theme-toggle
-          aria-label="Toggle color theme"
-          aria-pressed="false"
-          class="inline-flex h-7 w-7 items-center justify-center rounded border transition-colors cursor-pointer"
-          style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);"
-        >
-          <svg
-            data-icon="moon"
-            class="h-3.5 w-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <svg
-            data-icon="sun"
-            class="hidden h-3.5 w-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-        </button>
+        <ThemeToggle compact />
       </div>
     </header>
 
@@ -113,43 +151,7 @@ const formatDate = (date: Date) =>
               <span>{SITE.domain}</span>
             </a>
 
-            <button
-              type="button"
-              data-theme-toggle
-              aria-label="Toggle color theme"
-              aria-pressed="false"
-              class="font-mono-meta inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] transition-colors cursor-pointer"
-              style="border-color: var(--border); color: var(--ink-secondary);"
-            >
-              <svg
-                data-icon="moon"
-                class="h-3 w-3"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-              <svg
-                data-icon="sun"
-                class="hidden h-3 w-3"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-              <span data-theme-label>Dark</span>
-            </button>
+            <ThemeToggle />
           </div>
 
           <!-- Name & Handle -->
@@ -168,7 +170,7 @@ const formatDate = (date: Date) =>
             </span>
           </div>
 
-          <!-- Plainspoken Bio (Site 4 voice + Site 8 italic warmth) -->
+          <!-- Plainspoken Bio -->
           <p
             class="mt-3.5 text-[15px] leading-[1.64] min-[860px]:mt-4"
             style="color: var(--ink-secondary);"
@@ -179,7 +181,7 @@ const formatDate = (date: Date) =>
             annoyance on my own machine.
           </p>
 
-          <!-- Mobile Compact Social Links (keeps projects visible right on screen 1) -->
+          <!-- Mobile Compact Social Links -->
           <nav
             aria-label="Social links"
             class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] min-[860px]:hidden"
@@ -189,7 +191,7 @@ const formatDate = (date: Date) =>
                 <a
                   href={s.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   class="subtle-link inline-flex items-center gap-0.5 font-medium"
                 >
                   <span>{s.label}</span>
@@ -211,7 +213,7 @@ const formatDate = (date: Date) =>
               )
             )}
             {publishedPosts.length > 0 && (
-              <a href="/blog" class="accent-link font-medium">
+              <a href="/blog/" class="accent-link font-medium">
                 Writing
               </a>
             )}
@@ -282,7 +284,7 @@ const formatDate = (date: Date) =>
                     <a
                       href={s.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       class="group flex items-center justify-between py-0.5 text-[14px] transition-colors"
                       style="color: var(--ink);"
                     >
@@ -318,7 +320,7 @@ const formatDate = (date: Date) =>
               {publishedPosts.length > 0 && (
                 <li>
                   <a
-                    href="/blog"
+                    href="/blog/"
                     class="group flex items-center justify-between py-0.5 text-[14px] transition-colors"
                     style="color: var(--ink);"
                   >
@@ -345,7 +347,7 @@ const formatDate = (date: Date) =>
 
       <!-- Right Editorial Column -->
       <main id="main" class="min-w-0">
-        <!-- 01. Selected Projects (Site 7 numbered index + Site 4 accurate filter pills) -->
+        <!-- 01. Selected Projects -->
         <section aria-labelledby="projects-heading">
           <div
             class="flex flex-wrap items-center justify-between gap-3 border-b pb-3.5"
@@ -493,7 +495,7 @@ const formatDate = (date: Date) =>
                 Writing
               </h2>
               <a
-                href="/blog"
+                href="/blog/"
                 class="font-mono-meta subtle-link text-[12px] hover:underline underline-offset-4"
               >
                 All posts →
@@ -526,7 +528,7 @@ const formatDate = (date: Date) =>
           </section>
         )}
 
-        <!-- 03. Now (Short, human, zero clutter) -->
+        <!-- 03. Now -->
         <section class="mt-12" aria-labelledby="now-heading">
           <div
             class="flex items-baseline justify-between border-b pb-3"
@@ -540,7 +542,7 @@ const formatDate = (date: Date) =>
               Now
             </h2>
             <span class="font-mono-meta text-[11.5px]" style="color: var(--ink-muted);">
-              Dec 2026
+              {SITE.nowUpdated}
             </span>
           </div>
 
@@ -554,13 +556,28 @@ const formatDate = (date: Date) =>
                 >
                   —
                 </span>
-                <span>{item}</span>
+                <span>
+                  {parseInlineLinks(item).map((token) =>
+                    token.type === 'link' ? (
+                      <a
+                        href={token.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="accent-link underline decoration-dotted underline-offset-3"
+                      >
+                        {token.label}
+                      </a>
+                    ) : (
+                      token.value
+                    ),
+                  )}
+                </span>
               </li>
             ))}
           </ul>
         </section>
 
-        <!-- 04. About & Stack (Understated, Olympiad kept to one casual clause) -->
+        <!-- 04. About & Stack -->
         <section class="mt-12" aria-labelledby="about-heading">
           <div
             class="border-b pb-3"
@@ -598,7 +615,7 @@ const formatDate = (date: Date) =>
           </div>
         </section>
 
-        <!-- Mobile Footer (Contact + Copyright cleanly at bottom on < 860px) -->
+        <!-- Mobile Footer -->
         <footer
           class="mt-12 border-t pt-6 min-[860px]:hidden"
           style="border-color: var(--border);"
@@ -647,30 +664,57 @@ const formatDate = (date: Date) =>
   </div>
 
   <script>
-    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
     const projectRows = document.querySelectorAll<HTMLLIElement>('[data-project-row]');
     const countEl = document.getElementById('project-count');
+    const validCategories = new Set(filterButtons.map((b) => b.getAttribute('data-filter') || 'all'));
 
-    const applyFilter = (category: string) => {
+    const applyFilter = (category: string, { syncUrl = false, announceChange = false } = {}) => {
+      const target = validCategories.has(category) ? category : 'all';
       let visible = 0;
+
       projectRows.forEach((row) => {
         const cats = (row.getAttribute('data-categories') || '').split(',');
-        const show = category === 'all' || cats.includes(category);
+        const show = target === 'all' || cats.includes(target);
         row.hidden = !show;
         if (show) visible += 1;
       });
+
+      filterButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-filter') === target));
+      });
+
       if (countEl) {
         countEl.textContent = visible < 10 ? `0${visible}` : String(visible);
       }
+
+      if (syncUrl) {
+        const url = new URL(window.location.href);
+        if (target === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', target);
+        }
+        window.history.replaceState({}, '', url);
+      }
+
+      if (announceChange) {
+        const activeBtn = filterButtons.find((b) => b.getAttribute('data-filter') === target);
+        const label = activeBtn?.textContent?.trim() || target;
+        const announce = (window as unknown as { __announce?: (msg: string) => void }).__announce;
+        announce?.(`Showing ${visible} ${visible === 1 ? 'project' : 'projects'} in ${label}`);
+      }
     };
+
+    const initialCategory = new URLSearchParams(window.location.search).get('category');
+    if (initialCategory && validCategories.has(initialCategory)) {
+      applyFilter(initialCategory);
+    }
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const category = btn.getAttribute('data-filter') || 'all';
-        filterButtons.forEach((other) => {
-          other.setAttribute('aria-pressed', String(other === btn));
-        });
-        applyFilter(category);
+        applyFilter(category, { syncUrl: true, announceChange: true });
       });
     });
   </script>

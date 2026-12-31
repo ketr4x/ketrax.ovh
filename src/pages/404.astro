@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { SITE } from '../data/site';
+
+const publishedPosts = await getCollection('blog', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title={`404 — ${SITE.domain}`}
+  description={`Page not found on ${SITE.domain}.`}
+  noindex={true}
+>
+  <div class="mx-auto max-w-[700px] px-5 py-10 sm:px-8 sm:py-16">
+    <header
+      class="flex items-center justify-between border-b pb-4"
+      style="border-color: var(--border);"
+    >
+      <a
+        href="/"
+        class="font-mono-meta inline-flex items-center gap-2 text-[13px] font-medium"
+        style="color: var(--ink-secondary);"
+      >
+        <span
+          class="inline-block h-1.5 w-1.5 rounded-full"
+          style="background-color: var(--accent);"
+          aria-hidden="true"
+        ></span>
+        <span>{SITE.domain}</span>
+      </a>
+
+      <ThemeToggle />
+    </header>
+
+    <main id="main" class="mt-14">
+      <p class="font-mono-meta text-[12px] uppercase tracking-[0.09em]" style="color: var(--accent);">
+        Error 404
+      </p>
+      <h1
+        class="font-serif-editorial mt-2 text-[2.2rem] leading-[1.12] font-medium tracking-[-0.025em]"
+        style="color: var(--ink);"
+      >
+        Page not found
+      </h1>
+      <p class="mt-3 max-w-[52ch] text-[15px] leading-[1.65]" style="color: var(--ink-secondary);">
+        That route doesn’t exist on <span class="font-mono-meta text-[13.5px]">{SITE.domain}</span>.
+        It may have moved, or the URL has a typo.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-4 font-mono-meta text-[13px]">
+        <a
+          href="/"
+          class="rounded border px-3.5 py-1.5 font-medium transition-colors"
+          style="border-color: var(--border); background-color: var(--surface); color: var(--ink);"
+        >
+          ← Back to home
+        </a>
+        {publishedPosts.length > 0 && (
+          <a href="/blog/" class="subtle-link hover:underline underline-offset-4">
+            Browse writing →
+          </a>
+        )}
+      </div>
+    </main>
+  </div>
+</BaseLayout>

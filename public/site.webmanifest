@@ -1,0 +1,21 @@
+{
+  "name": "Bartosz Kosno — ketrax.ovh",
+  "short_name": "ketrax.ovh",
+  "description": "Student developer in Poland building interactive web explainers, Godot games, Flutter apps, and small desktop tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

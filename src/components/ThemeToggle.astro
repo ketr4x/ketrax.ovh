@@ -1,0 +1,84 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+{compact ? (
+  <button
+    type="button"
+    data-theme-toggle
+    aria-label="Toggle color theme"
+    aria-pressed="false"
+    class="inline-flex h-7 w-7 items-center justify-center rounded border transition-colors cursor-pointer"
+    style="border-color: var(--border); background-color: var(--surface); color: var(--ink-secondary);"
+  >
+    <svg
+      data-icon="moon"
+      class="h-3.5 w-3.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    <svg
+      data-icon="sun"
+      class="hidden h-3.5 w-3.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+  </button>
+) : (
+  <button
+    type="button"
+    data-theme-toggle
+    aria-label="Toggle color theme"
+    aria-pressed="false"
+    class="font-mono-meta inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] transition-colors cursor-pointer"
+    style="border-color: var(--border); color: var(--ink-secondary);"
+  >
+    <svg
+      data-icon="moon"
+      class="h-3 w-3"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    <svg
+      data-icon="sun"
+      class="hidden h-3 w-3"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+    <span data-theme-label>Dark</span>
+  </button>
+)}
