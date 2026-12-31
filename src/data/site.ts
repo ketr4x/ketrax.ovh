@@ -101,8 +101,8 @@ export const PROJECTS: Project[] = [
       'Fast-paced parkour racing platformer built around echolocation and bouncing sound waves, playable solo, in local split-screen, or online.',
     stack: 'GDScript · Godot',
     categories: ['games'],
-    liveUrl: 'https://ketraxpl.itch.io/rezonans',
-    liveLabel: 'itch.io',
+    liveUrl: 'https://rezonans.ketrax.ovh',
+    liveLabel: 'rezonans.ketrax.ovh',
     repoUrl: 'https://github.com/ketr4x/Rezonans',
   },
   {
@@ -150,8 +150,8 @@ export const PROJECTS: Project[] = [
       'Underwater co-op game built in Godot, playable directly in the browser.',
     stack: 'GDScript · Godot',
     categories: ['games'],
-    liveUrl: 'https://motion-nexus.netlify.app/',
-    liveLabel: 'Play',
+    liveUrl: 'https://motion.ketrax.ovh',
+    liveLabel: 'motion.ketrax.ovh',
     repoUrl: 'https://github.com/ketr4x/Motion',
   },
   {
